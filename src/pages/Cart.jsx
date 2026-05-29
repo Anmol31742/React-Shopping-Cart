@@ -19,7 +19,7 @@ const Cart = () => {
       </div>
       <h2 className='text-4xl font-extrabold text-white mb-10 tracking-tight'>Shopping Cart ({cartCount})</h2>
 
-      <div className='grid grid-cols-1 lg:grid-cols-3 gap-10'>
+      {cartCount !== 0 ? <div className='grid grid-cols-1 lg:grid-cols-3 gap-10'>
         <div className='lg:col-span-2 space-y-4'>
           {cart.map(item => <CartItem key={item.id} item={item}/>)}
         </div>
@@ -54,7 +54,18 @@ const Cart = () => {
           </div>
 
         </div>
-      </div>
+      </div> 
+
+      : <div className='w-full flex items-center flex-col gap-4 justify-center p-10 border border-gray-700 bg-gray-900 rounded-2xl text-center'>
+        <ShoppingCart className='text-orange-600 w-13 h-13'/>
+        <p className='text-sm md:text-lg'>Your high-text cart is currently empty !</p>
+        <Link to={'/'}
+                    className="max-w-70 lg:max-w-xs  mt-3 px-6 py-3 rounded-full bg-orange-600 text-white font-bold border-none shadow-lg shadow-orange-800/50
+                    cursor-pointer hover:bg-orange-700 transition duration-300 uppercase tracking-wider">
+                    EXPLORE OUR CATALOG
+        </Link>
+        </div>}
+      
      </div>
     </>
   )
